@@ -12,6 +12,7 @@
 |-----------|--------|
 | `especificacion.md` | APROBADO v1.0 |
 | `referencia-visual.md` | BORRADOR |
+| `diseno.md` | BORRADOR |
 | `plan.md` | BORRADOR (vigente) |
 | `decisiones.md` | ADR-001 a ADR-008 en PROPUESTA |
 
@@ -21,10 +22,14 @@
 |---|-------|--------|
 | Esquema de base de datos y migración inicial | — | Hecha (PR #1 del repo del cliente) |
 | T-01 | Base del proyecto | Hecha (PR #2 del repo del cliente) |
-| T-02 | Tokens y componentes base | Pendiente |
+| T-02 | Tokens y componentes base | Hecha (PR #3 y #4 del repo del cliente); `diseno.md` en BORRADOR |
 | T-03 | Motor de precios y promociones con tests | Hecha (PR #2) |
-| T-04 | Máquina de estados, creación de pedido, stock, vencimiento | Hecha (PR #2); falta programar la tarea periódica de vencimiento (con el panel, T-08) |
-| T-05 a T-12 | Ver `plan.md` | Pendientes |
+| T-04 | Máquina de estados, creación de pedido, stock, vencimiento | Hecha (PR #2); la cancelación periódica corre cada 10 min desde PR #3 |
+| T-05 | Auth de admin, sesión, rate limit, cabeceras | Hecha (PR #3). La duración de la sesión (12 h) es una constante del código, no un valor editable |
+| T-06 | Cliente de Correo Argentino | Pendiente: requiere habilitar el host del ambiente de test y las credenciales (P-18) |
+| T-07 | Tienda pública | Pendiente |
+| T-08 | Panel | Hecha en lo que no depende de Correo (PR #3): F-08, F-09, F-11 y F-13 completos; F-10 completo en el panel (ocultar tags fuera de vigencia es de la tienda, T-07); F-12 solo con despacho manual (número de seguimiento cargado a mano), link de seguimiento y WhatsApp. Faltan alta por API, etiqueta, tracking y cancelación en Correo (T-06) |
+| T-09 a T-12 | Ver `plan.md` | Pendientes |
 
 ## Historial
 - 2026-12-05: relevamiento de la tienda actual, especificación v0.1, referencia visual y plan de archivos (escritos en el repo del cliente).
@@ -35,3 +40,4 @@
 - 2026-12-05: P-01, P-03, P-04 y P-05 respondidas; especificación v0.6. Esquema de Prisma y migración inicial creados, verificados y mergeados en el repo del cliente.
 - 2026-12-05: P-32 respondida (48 h). Especificación APROBADA v1.0. Decisiones del proyecto registradas (ADR-001 a ADR-008). Arranca el desarrollo.
 - 2026-12-05: T-01, T-03 y T-04 terminadas: base Next.js + Docker de desarrollo, motor de precios y lógica de pedidos; 65 tests (52 unitarios, 13 de integración) en verde. Mergeado en `main` del repo del cliente.
+- 2026-12-05: T-02, T-05 y T-08 (sin la parte de Correo) terminadas: identidad visual, login y sesión del panel, y panel completo de pedidos, catálogo, tags, promociones, carrusel, páginas, suscriptores y configuración. Despacho manual con número de seguimiento. Ajuste de contraste del rojo del botón y de los bordes (ver `diseno.md`). 117 tests (102 unitarios, 15 de integración) en verde; recorrido en Chromium sin errores. Mergeado en `main` del repo del cliente (PR #3 y #4).
