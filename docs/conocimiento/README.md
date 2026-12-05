@@ -22,3 +22,5 @@ Lecciones generales y reutilizables aprendidas en los proyectos. **Sin datos de 
 
 - [`npm audit` no revisa al propio npm](2026-12-05-npm-audit-no-revisa-npm.md) — BORRADOR
 - [Borrar archivos de un repo no los saca del historial](2026-12-05-borrar-de-un-repo-no-borra-el-historial.md) — BORRADOR
+- [El mensaje de éxito se pierde si el formulario deja de mostrarse](2026-12-05-mensaje-de-exito-en-formularios-que-desaparecen.md) — BORRADOR
+- [Matar `next start` puede dejar vivo el servidor viejo](2026-12-05-detener-next-start-deja-el-servidor-vivo.md) — BORRADOR
