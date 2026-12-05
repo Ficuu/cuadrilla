@@ -1,9 +1,9 @@
 # Especificación: Tienda online RDX Motos
 
-> **Estado:** BORRADOR
+> **Estado:** APROBADO
 > <!-- BORRADOR / APROBADO. Solo un humano puede cambiarlo a APROBADO. -->
 >
-> **Versión:** 0.6 · **Autor:** Analista · **Aprobado por:** — · **Fecha de aprobación:** —
+> **Versión:** 1.0 · **Autor:** Analista · **Aprobado por:** responsable del proyecto · **Fecha de aprobación:** 2026-12-05
 
 ## Objetivo
 Reemplazar la tienda actual en Tiendanube por una web propia de venta de cascos e indumentaria de moto, que cobre solo por **transferencia bancaria** o **efectivo** y tenga un panel para gestionar catálogo, pedidos y envíos por **Correo Argentino**.
@@ -255,7 +255,7 @@ Indicadas por el cliente:
 | P-29 | **Alcance del descuento por medio de pago**: ¿sobre qué base se calcula y se combina con las promociones? | Cliente | Sobre el subtotal ya descontadas las promociones; se suma a ellas. No aplica al envío. | Respondida |
 | P-30 | **Retiro en el local**: ¿hay que avisarle al comprador cuando el pedido está listo para retirar? | Cliente | Sí, pero se gestiona por fuera de este sistema (fuera de alcance). El plazo para retirar sigue en P-05. | Respondida |
 | P-31 | ¿La ficha de producto muestra el precio con descuento por transferencia como referencia ("$X con transferencia"), como hace Tiendanube? | Cliente | No: solo el precio de lista. | Respondida |
-| P-32 | ¿Cuántas horas de plazo se cargan al arrancar para cancelar pedidos impagos? (Se puede cambiar desde el panel.) | Cliente | | Abierta |
+| P-32 | ¿Cuántas horas de plazo se cargan al arrancar para cancelar pedidos impagos? (Se puede cambiar desde el panel.) | Cliente | 48 horas. | Respondida |
 
 ### Contenido, datos y operación
 
@@ -281,8 +281,9 @@ Indicadas por el cliente:
 | 0.4     | 2026-12-05 | Analista | P-29 y P-30 respondidas: descuento sobre el subtotal con promociones, sin envío; aviso de retiro fuera de alcance. Se agrega P-31 | — |
 | 0.5     | 2026-12-05 | Analista | P-31 respondida: la ficha muestra solo el precio de lista; el descuento por medio de pago se ve en el checkout | — |
 | 0.6     | 2026-12-05 | Analista | P-01, P-03, P-04 y P-05 respondidas: esquema creado desde cero, precio unitario del casco, validación de stock al crear el pedido y cancelación automática configurable. Se agrega P-32 | — |
+| 1.0     | 2026-12-05 | Analista | P-32 respondida (48 horas). Especificación aprobada | Responsable del proyecto |
 
 ## Estado
-**BORRADOR**
+**APROBADO**
 <!-- BORRADOR: en elaboración o con cambios pendientes de aprobación.
      APROBADO: revisado y aprobado por un humano. Cualquier cambio posterior la devuelve a BORRADOR. -->
