@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 ## Qué es este repo
-El marco de trabajo de una cuadrilla de agentes de IA para desarrollar proyectos web para clientes: definiciones de agentes, flujo, plantillas, registro de decisiones, conocimiento reutilizable y el orchestrator (coordinador). Los proyectos de clientes **no** viven acá: cada uno tiene su propio repositorio.
+El marco de trabajo de una cuadrilla de agentes de IA para desarrollar proyectos web para clientes: definiciones de agentes, flujo, plantillas, registro de decisiones, conocimiento reutilizable y el orchestrator (coordinador). El código y el resto de los documentos de cada proyecto viven en su propio repositorio; acá solo se guarda la documentación que produce el documentador, en `proyectos/<proyecto>/docs/` (ADR-006).
 
 ## Qué leer primero
 1. `docs/flujo.md` — el flujo de punta a punta y los puntos de control humanos.
@@ -10,7 +10,8 @@ El marco de trabajo de una cuadrilla de agentes de IA para desarrollar proyectos
 4. `docs/plantillas/` — plantillas de documentos (especificación, etc.).
 
 ## Reglas generales
-- Nunca agregar datos de clientes, credenciales ni valores reales de configuración a este repo.
+- Nunca agregar credenciales ni valores reales de configuración a este repo.
+- Los datos de clientes solo pueden estar dentro de `proyectos/<proyecto>/`. Fuera de esa carpeta (agentes, plantillas, `docs/`, `docs/conocimiento/`, orchestrator) no hay datos de clientes.
 - Todo documento generado es **BORRADOR** hasta aprobación humana.
 - Las decisiones de arquitectura se registran en `docs/decisiones.md`.
 - Las lecciones reutilizables se registran en `docs/conocimiento/`.

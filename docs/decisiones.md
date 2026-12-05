@@ -17,7 +17,7 @@ Cada decisión sigue el formato: contexto, decisión, consecuencias y estado (PR
 
 ## ADR-001: Un repositorio por proyecto de cliente
 - Fecha: 2026-12-05
-- Estado: ACEPTADA
+- Estado: ACEPTADA, modificada por ADR-006 (la documentación del documentador vive en este repo)
 - Contexto: el marco de trabajo de la cuadrilla se reutiliza entre clientes; los datos de cada cliente deben quedar aislados.
 - Decisión: este repo contiene solo el marco (agentes, flujo, plantillas, orchestrator, conocimiento general). Cada proyecto de cliente vive en su propio repositorio.
 - Consecuencias: no hay riesgo de mezclar datos entre clientes; el orchestrator debe recibir la ruta del repo del proyecto como parámetro.
@@ -49,3 +49,14 @@ Cada decisión sigue el formato: contexto, decisión, consecuencias y estado (PR
 - Contexto: los agentes necesitan saber dónde leer y escribir dentro del repo del proyecto.
 - Decisión: `docs/especificacion.md`, `docs/plan.md`, `docs/qa.md`, `docs/diseno.md`, `docs/decisiones.md`, `docs/reportes/` (pruebas, seguridad) y `.cuadrilla/estado.md` para el estado del proyecto.
 - Consecuencias: los permisos de escritura de cada agente se pueden expresar como rutas; cambiar la convención requiere actualizar los AGENT.md.
+
+## ADR-006: La documentación de cada proyecto vive en el repo de la cuadrilla
+- Fecha: 2026-12-05
+- Estado: ACEPTADA
+- Contexto: se quiere centralizar la documentación que produce el documentador de todos los proyectos en un solo lugar.
+- Decisión: los archivos del documentador (README del proyecto, manual de usuario, guía de despliegue, changelog y handover) se guardan en `proyectos/<proyecto>/docs/` de este repo, no en el repo del cliente. El resto (código, pruebas, configuración, especificación, plan, estado, criterios de QA y reportes) sigue en el repo del cliente según ADR-005. Modifica ADR-001.
+- Consecuencias:
+  - Este repo pasa a contener datos de clientes, pero solo dentro de `proyectos/`. Nunca credenciales ni valores reales de configuración.
+  - El repo del cliente no tiene README ni guía de despliegue propios; si el cliente los necesita en su repo, se copian al entregar.
+  - Cada proyecto queda aislado en su propia carpeta; ninguna carpeta de un proyecto referencia datos de otro.
+  - `docs/conocimiento/` sigue sin datos de clientes.

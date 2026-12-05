@@ -2,7 +2,7 @@
 
 Marco de trabajo de una cuadrilla de agentes de IA que desarrolla proyectos web para clientes.
 
-Este repositorio contiene **cómo trabaja la cuadrilla**: la definición de cada agente, el flujo de trabajo, las plantillas, el registro de decisiones y el coordinador (orchestrator). **No contiene proyectos de clientes**: cada proyecto vive en su propio repositorio.
+Este repositorio contiene **cómo trabaja la cuadrilla**: la definición de cada agente, el flujo de trabajo, las plantillas, el registro de decisiones y el coordinador (orchestrator). Además guarda la **documentación de cada proyecto** que genera el documentador, en `proyectos/<proyecto>/docs/`. El código y el resto de los documentos de cada proyecto viven en su propio repositorio (ver ADR-001 y ADR-006).
 
 ## Estructura
 
@@ -18,6 +18,7 @@ agents/                 Definición de cada agente (AGENT.md)
   seguridad/            Auditoría de seguridad
   documentador/         Documentación del proyecto
   devops/               CI/CD, entornos y despliegue a staging
+proyectos/              Documentación de cada proyecto de cliente (README, manual, despliegue, changelog, handover)
 orchestrator/           Coordinador en TypeScript (Claude Agent SDK, aún sin llamadas reales)
 docs/
   flujo.md              Flujo de trabajo de punta a punta
@@ -50,7 +51,8 @@ Por ahora el orchestrator no llama a ningún modelo: solo valida las definicione
 
 ## Reglas
 
-- Nunca agregar datos de clientes, credenciales ni valores reales de configuración a este repo.
+- Nunca agregar credenciales ni valores reales de configuración a este repo.
+- Los datos de clientes solo pueden estar dentro de `proyectos/<proyecto>/`.
 - Todo documento generado por un agente es **BORRADOR** hasta que un humano lo apruebe.
 - Las decisiones de arquitectura se registran en `docs/decisiones.md`.
 - Las lecciones reutilizables se registran en `docs/conocimiento/`.
