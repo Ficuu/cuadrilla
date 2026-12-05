@@ -3,7 +3,7 @@
 > **Estado:** BORRADOR
 > <!-- BORRADOR / APROBADO. Solo un humano puede cambiarlo a APROBADO. -->
 >
-> **Versión:** 0.5 · **Autor:** Analista · **Aprobado por:** — · **Fecha de aprobación:** —
+> **Versión:** 0.6 · **Autor:** Analista · **Aprobado por:** — · **Fecha de aprobación:** —
 
 ## Objetivo
 Reemplazar la tienda actual en Tiendanube por una web propia de venta de cascos e indumentaria de moto, que cobre solo por **transferencia bancaria** o **efectivo** y tenga un panel para gestionar catálogo, pedidos y envíos por **Correo Argentino**.
@@ -73,7 +73,8 @@ Como comprador, quiero completar mis datos y elegir cómo pagar y recibir para c
 - [ ] Si el medio de pago elegido tiene descuento habilitado, el resumen muestra el descuento como una línea aparte y el total ya descontado (F-15).
 - [ ] Todos los campos se validan en el servidor con un esquema; un error se muestra junto al campo.
 - [ ] Al confirmar, el pedido se crea en estado `PENDING_PAYMENT`, con número correlativo `RDX-000123` y un token público aleatorio.
-- [ ] El stock **no** se descuenta al crear el pedido (ver P-04).
+- [ ] El stock **no** se descuenta al crear el pedido, pero el servidor rechaza el pedido si alguna variante no tiene stock suficiente en ese momento (P-04).
+- [ ] Si hay un plazo de vencimiento configurado, el pedido guarda su fecha de vencimiento (P-05).
 - [ ] El checkout tiene rate limit por IP; al superarlo, responde con un error claro.
 - [ ] No hay ningún campo de tarjeta.
 
@@ -144,6 +145,7 @@ Como comprador, quiero retirar mi pedido en el local y pagarlo en efectivo al re
   - `CANCELLED` desde los estados que se definan en P-10.
 - [ ] Cada cambio de estado queda en el historial con fecha, usuario y nota opcional.
 - [ ] Al pasar a `PAID`, se descuenta el stock de cada variante en una transacción; si no alcanza, la transición se rechaza y se informa qué variante falta.
+- [ ] Un pedido en `PENDING_PAYMENT` cuya fecha de vencimiento pasó se cancela automáticamente; el historial lo registra como cambio del sistema (P-05).
 
 ### F-12: Envíos con Correo Argentino
 **Prioridad:** Alta
@@ -161,7 +163,7 @@ Como comprador, quiero retirar mi pedido en el local y pagarlo en efectivo al re
 **Prioridad:** Alta
 
 **Criterios de aceptación**
-- [ ] Edita: CBU, alias, titular, costo de envío, umbral de envío gratis, retiro en el local habilitado con dirección, horarios e instrucciones, efectivo habilitado, descuento por transferencia y descuento por efectivo (cada uno habilitado o no, con su porcentaje), teléfono y WhatsApp.
+- [ ] Edita: plazo en horas para cancelar pedidos impagos (vacío = sin cancelación automática), CBU, alias, titular, costo de envío, umbral de envío gratis, retiro en el local habilitado con dirección, horarios e instrucciones, efectivo habilitado, descuento por transferencia y descuento por efectivo (cada uno habilitado o no, con su porcentaje), teléfono y WhatsApp.
 - [ ] Los datos bancarios se guardan en `store_settings` (base de datos), no en el repositorio.
 
 ### F-14: Newsletter
@@ -226,11 +228,11 @@ Indicadas por el cliente:
 
 | # | Pregunta | Para quién | Respuesta | Estado |
 |---|----------|------------|-----------|--------|
-| P-01 | El repo `Ficuu/rdxmotos` está vacío: **no existe `prisma/schema.prisma`**. ¿Pueden subirlo o pasarlo? El modelo de datos depende de él. | Cliente | | Abierta |
+| P-01 | El repo `Ficuu/rdxmotos` está vacío: **no existe `prisma/schema.prisma`**. ¿Pueden subirlo o pasarlo? El modelo de datos depende de él. | Cliente | No había esquema: se crea desde cero (Prisma 7, PostgreSQL) y se valida con una migración real. | Respondida |
 | P-02 | **Efectivo**: ¿retiro en local, contra entrega o ambos? | Cliente | Solo retiro en el local, configurable desde el panel (habilitado, dirección, horarios, instrucciones). | Respondida |
-| P-03 | **Precio unitario con 2x1**: hoy el producto "CASCO HALCÓN RH5 2X1" vale $89.990 por **los dos** cascos (tachado $179.980, 50% OFF). En el modelo nuevo cada casco es una unidad: ¿cuál es el precio de **un** casco suelto? ¿Qué precio tachado y qué % OFF se muestran en la ficha cuando aplica 2x1? | Cliente | | Abierta |
-| P-04 | **Stock al pasar a PAID**: entre la creación del pedido y el pago, dos compradores pueden pedir la última unidad. Con efectivo el pago ocurre recién al retirar, así que el riesgo dura hasta que el comprador va al local. ¿Se acepta ese riesgo? Propuesta: el checkout valida stock disponible al crear el pedido y la transición a PAID se rechaza si ya no alcanza, avisando al admin. | Cliente | | Abierta |
-| P-05 | **Vencimiento de pedidos impagos**: ¿un pedido en PENDING_PAYMENT se cancela solo después de N horas o días? ¿O siempre a mano? | Cliente | | Abierta |
+| P-03 | **Precio unitario con 2x1**: hoy el producto "CASCO HALCÓN RH5 2X1" vale $89.990 por **los dos** cascos (tachado $179.980, 50% OFF). En el modelo nuevo cada casco es una unidad: ¿cuál es el precio de **un** casco suelto? ¿Qué precio tachado y qué % OFF se muestran en la ficha cuando aplica 2x1? | Cliente | Precio de lista de un casco: $89.990 (el precio actual del par). Con el 2x1, dos cascos cuestan $89.990. El tachado y el % OFF se muestran solo si el producto tiene precio anterior cargado. | Respondida |
+| P-04 | **Stock al pasar a PAID**: entre la creación del pedido y el pago, dos compradores pueden pedir la última unidad. Con efectivo el pago ocurre recién al retirar, así que el riesgo dura hasta que el comprador va al local. ¿Se acepta ese riesgo? Propuesta: el checkout valida stock disponible al crear el pedido y la transición a PAID se rechaza si ya no alcanza, avisando al admin. | Cliente | Se acepta la propuesta: el checkout valida el stock al crear el pedido y el paso a PAID se rechaza si ya no alcanza, avisando al admin. | Respondida |
+| P-05 | **Vencimiento de pedidos impagos**: ¿un pedido en PENDING_PAYMENT se cancela solo después de N horas o días? ¿O siempre a mano? | Cliente | Sí, se cancelan solos. El plazo en horas se configura desde el panel; vacío = sin cancelación automática. Aplica también al plazo de retiro. | Respondida |
 
 ### Reglas de negocio
 
@@ -253,6 +255,7 @@ Indicadas por el cliente:
 | P-29 | **Alcance del descuento por medio de pago**: ¿sobre qué base se calcula y se combina con las promociones? | Cliente | Sobre el subtotal ya descontadas las promociones; se suma a ellas. No aplica al envío. | Respondida |
 | P-30 | **Retiro en el local**: ¿hay que avisarle al comprador cuando el pedido está listo para retirar? | Cliente | Sí, pero se gestiona por fuera de este sistema (fuera de alcance). El plazo para retirar sigue en P-05. | Respondida |
 | P-31 | ¿La ficha de producto muestra el precio con descuento por transferencia como referencia ("$X con transferencia"), como hace Tiendanube? | Cliente | No: solo el precio de lista. | Respondida |
+| P-32 | ¿Cuántas horas de plazo se cargan al arrancar para cancelar pedidos impagos? (Se puede cambiar desde el panel.) | Cliente | | Abierta |
 
 ### Contenido, datos y operación
 
@@ -277,6 +280,7 @@ Indicadas por el cliente:
 | 0.3     | 2026-12-05 | Analista | P-09, P-27 y P-28 respondidas: retiro en el local con efectivo o transferencia, descuento opcional por medio de pago (nueva F-15) y estados por forma de entrega. Se agregan P-29 y P-30. La especificación pasa al repo de la cuadrilla | — |
 | 0.4     | 2026-12-05 | Analista | P-29 y P-30 respondidas: descuento sobre el subtotal con promociones, sin envío; aviso de retiro fuera de alcance. Se agrega P-31 | — |
 | 0.5     | 2026-12-05 | Analista | P-31 respondida: la ficha muestra solo el precio de lista; el descuento por medio de pago se ve en el checkout | — |
+| 0.6     | 2026-12-05 | Analista | P-01, P-03, P-04 y P-05 respondidas: esquema creado desde cero, precio unitario del casco, validación de stock al crear el pedido y cancelación automática configurable. Se agrega P-32 | — |
 
 ## Estado
 **BORRADOR**

@@ -18,7 +18,7 @@ rdxmotos/
 ├── next.config.ts                # output: "standalone", cabeceras de seguridad, imágenes
 ├── package.json · tsconfig.json · vitest.config.ts · eslint.config.mjs
 ├── prisma/
-│   ├── schema.prisma             # PROVISTO POR EL CLIENTE, se usa tal cual (P-01)
+│   ├── schema.prisma             # creado y mergeado (PR #1)
 │   ├── migrations/               # generadas con `prisma migrate dev`
 │   └── seed.ts                   # admin inicial desde env, store_settings por defecto, páginas de políticas vacías
 ├── public/brand/                 # logo y favicon (P-20)
@@ -120,7 +120,7 @@ Datos bancarios, costo de envío, umbral, retiro en el local (habilitado, direcc
 ## 3. Decisiones técnicas propuestas
 Se registran en `decisiones.md` de esta carpeta como PROPUESTA cuando se apruebe la especificación.
 
-1. **Dinero en enteros (centavos)** en toda la lógica; conversión solo al leer/escribir la base y al mostrar.
+1. **Dinero en enteros (centavos)** en toda la lógica; en la base, `Decimal(14,2)`. Conversión solo al leer/escribir la base y al mostrar.
 2. **Motor de precios puro** (`lib/pricing`), sin acceso a base, usado por el carrito (vista previa) y por el servidor (fuente de verdad al crear el pedido). Es lo que cubren los tests de totales, 2x1 y envío gratis.
 3. **Orden de cálculo**: subtotal de productos → promociones (2x1, porcentaje) → descuento por medio de pago sobre ese resultado → envío (gratis por umbral o costo fijo; $0 con retiro) → total.
 4. **2x1 por unidades**: se expanden las líneas en unidades, se agrupan por alcance de la promoción (P-06), se ordenan por precio y se bonifican `floor(n / X) * (X − Y)` unidades, empezando por las más baratas (propuesta, a confirmar en P-06).
@@ -132,24 +132,35 @@ Se registran en `decisiones.md` de esta carpeta como PROPUESTA cuando se apruebe
 10. **Cabeceras**: CSP, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` y `X-Content-Type-Options` desde `next.config.ts`; HSTS en Caddy.
 11. **Tests** con Vitest.
 
-## 4. Lo que el esquema de Prisma debería cubrir
-Cuando llegue `schema.prisma` (P-01) se contrasta con esta lista; lo que falte se propone como migración y se aprueba antes de aplicarla.
+## 4. Modelo de datos
+Creado desde cero (P-01) y mergeado en el repo del cliente (`prisma/schema.prisma` y migración inicial). Prisma 7.10.1 con PostgreSQL; la URL de la base va en `prisma.config.ts`.
 
-- Categorías con padre (subcategorías), marcas, productos, imágenes ordenadas, variantes (color, talle, stock, precio opcional, SKU).
-- Tags (texto, colores, tipo `badge`/`promo`, promoción opcional) y relación producto–tag.
-- Promociones (tipo, config JSON, desde/hasta, activa).
-- Pedidos (número, token, datos del comprador, entrega domicilio/sucursal, medio de pago, totales congelados), líneas (snapshot de nombre, color, talle y precio), historial de estados, pagos.
-- Envío (tracking number, estado de la orden en Correo, eventos o caché de eventos).
-- `store_settings`, páginas de políticas, usuarios admin, sesiones, suscriptores de newsletter.
-- Peso y medidas para el alta en Correo (P-18).
-- Tipo de entrega del pedido: domicilio, sucursal de Correo o retiro en el local.
-- Descuento por medio de pago congelado en el pedido (porcentaje y monto).
+| Área | Tablas |
+|------|--------|
+| Panel | `admin_users`, `admin_sessions` (solo el hash del token) |
+| Configuración y contenido | `store_settings` (fila única), `pages`, `hero_slides`, `newsletter_subscribers` |
+| Catálogo | `categories` (árbol), `brands`, `products`, `product_images`, `product_variants`, `_product_categories` |
+| Tags y promociones | `tags`, `promotions`, `_product_tags` |
+| Pedidos | `orders`, `order_items`, `order_status_history`, `payments` |
+| Envíos | `shipments`, `shipment_events` |
+
+Puntos de diseño:
+- Montos en `Decimal(14,2)`; la lógica trabaja en centavos enteros. Un `Int` en centavos limitaba los montos a unos $21 millones, poco margen con la inflación.
+- Número de pedido con `autoincrement` (si hay que continuar la numeración de Tiendanube, P-26, se ajusta la secuencia en una migración).
+- El alcance de `BUY_X_PAY_Y` y `PERCENTAGE` son los productos con un tag asociado a la promoción; el detalle (`scope`, `buy`, `pay`, `percent`, `minSubtotal`) va en el JSON de `config`, validado con zod.
+- Totales, descuentos y promociones aplicadas se congelan en el pedido; las líneas copian nombre, color, talle y precio.
+- `orders.expires_at` + `store_settings.unpaid_order_expiry_hours` para la cancelación automática (P-05).
+- Peso y medidas por producto, opcionales hasta tener la definición de Correo (P-18); el envío guarda el paquete declarado.
+- Sin roles de administrador por ahora (P-25).
+- `hero_slides` existe para el carrusel; su ABM depende de P-22.
+
+Verificación hecha: `prisma validate`, `prisma migrate dev` sobre PostgreSQL 16 (22 tablas) y prueba de humo con el cliente generado (pedido 2x1 con dos variantes, descuento de stock condicionado, envío con eventos y restricciones de borrado).
 
 ## 5. Tareas por agente (después de la aprobación)
 
 | # | Tarea | Responsable | Depende de | Terminado cuando |
 |---|-------|-------------|------------|------------------|
-| T-01 | Base del proyecto: Next, TS, ESLint, Vitest, Docker dev, `.env.example`, Prisma con el esquema provisto, primera migración, seed | DevOps + Backend | P-01 | `docker compose up` levanta app y base; `npm run check` y `npm test` pasan |
+| T-01 | Base del proyecto: Next, TS, ESLint, Vitest, Docker dev, `.env.example`, cliente de Prisma sobre el esquema ya creado, seed | DevOps + Backend | — | `docker compose up` levanta app y base; `npm run check` y `npm test` pasan |
 | T-02 | Tokens y componentes base desde `referencia-visual.md` | Diseño | Aprobación | `diseno.md` de esta carpeta y variables CSS en el repo del cliente |
 | T-03 | Motor de precios, promociones y descuento por medio de pago, con tests | Backend + Tester | T-01, P-03, P-06, P-08, P-29 | Tests de totales, 2x1 y envío gratis en verde |
 | T-04 | Máquina de estados (envío y retiro en el local), creación de pedido, stock en `PAID`, con tests | Backend + Tester | T-01, P-04, P-10, P-28 | Tests de transiciones en verde |
