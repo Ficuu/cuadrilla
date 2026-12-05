@@ -20,10 +20,10 @@
 | # | Tarea | Estado |
 |---|-------|--------|
 | Esquema de base de datos y migración inicial | — | Hecha (PR #1 del repo del cliente) |
-| T-01 | Base del proyecto | En curso |
+| T-01 | Base del proyecto | Hecha (PR #2 del repo del cliente) |
 | T-02 | Tokens y componentes base | Pendiente |
-| T-03 | Motor de precios y promociones con tests | En curso |
-| T-04 | Máquina de estados, creación de pedido, stock, vencimiento | En curso |
+| T-03 | Motor de precios y promociones con tests | Hecha (PR #2) |
+| T-04 | Máquina de estados, creación de pedido, stock, vencimiento | Hecha (PR #2); falta programar la tarea periódica de vencimiento (con el panel, T-08) |
 | T-05 a T-12 | Ver `plan.md` | Pendientes |
 
 ## Historial
@@ -34,3 +34,4 @@
 - 2026-12-05: P-31 respondida; especificación v0.5.
 - 2026-12-05: P-01, P-03, P-04 y P-05 respondidas; especificación v0.6. Esquema de Prisma y migración inicial creados, verificados y mergeados en el repo del cliente.
 - 2026-12-05: P-32 respondida (48 h). Especificación APROBADA v1.0. Decisiones del proyecto registradas (ADR-001 a ADR-008). Arranca el desarrollo.
+- 2026-12-05: T-01, T-03 y T-04 terminadas: base Next.js + Docker de desarrollo, motor de precios y lógica de pedidos; 65 tests (52 unitarios, 13 de integración) en verde. Mergeado en `main` del repo del cliente.

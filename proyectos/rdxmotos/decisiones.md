@@ -20,7 +20,7 @@ Formato y estados como en `docs/decisiones.md` de la cuadrilla. Las decisiones t
 - Fecha: 2026-12-05
 - Estado: PROPUESTA
 - Contexto: un tag puede estar asociado a una promoción (especificación F-10).
-- Decisión: `BUY_X_PAY_Y` y `PERCENTAGE` aplican a los productos que tienen algún tag asociado a la promoción. `FREE_SHIPPING_OVER` es global. La configuración JSON se valida con zod por tipo.
+- Decisión: cada promoción tiene `scope` en su configuración: `TAGGED` (por defecto) aplica a los productos con algún tag asociado a la promoción; `ALL`, a todos. `FREE_SHIPPING_OVER` con `TAGGED` da envío gratis a todo el pedido si incluye algún producto con el tag y se alcanza el mínimo (con mínimo 0 es el badge "ENVÍO GRATIS"). La configuración JSON se valida con zod por tipo; una configuración inválida se ignora y se informa en el log.
 - Consecuencias: el admin define el alcance etiquetando productos; no hace falta otra tabla.
 
 ## ADR-004: Sesión del panel en base con token opaco
@@ -50,9 +50,9 @@ Formato y estados como en `docs/decisiones.md` de la cuadrilla. Las decisiones t
 - Estado: PROPUESTA
 - Contexto: la especificación se aprobó con preguntas abiertas que no frenan el desarrollo. Para no detenerlo se trabaja con estos supuestos, que se cambian si la respuesta es otra.
 - Decisión:
-  - P-06: el 2x1 agrupa todas las unidades de los productos con el tag de la promoción; se bonifican `floor(n / buy) × (buy − pay)` unidades, empezando por las más baratas.
+  - P-06: el 2x1 agrupa todas las unidades de los productos con el tag de la promoción; se bonifican `floor(n / buy) × (buy − pay)` unidades, empezando por las más baratas y, a igual precio, por las últimas agregadas ("el segundo es gratis").
   - P-07: color y talle se eligen por unidad (cada unidad es una línea del carrito).
-  - P-08: las promociones de producto se aplican en orden (primero `BUY_X_PAY_Y`, después `PERCENTAGE` sobre lo que queda); una unidad bonificada no recibe otro descuento. El umbral de envío gratis se compara con el subtotal después de promociones.
+  - P-08: las promociones de producto se aplican en orden (primero `BUY_X_PAY_Y`, después `PERCENTAGE` sobre lo que queda); una unidad bonificada no recibe otro descuento y, si varios porcentajes aplican a una unidad, se usa el mayor. El umbral de envío gratis se compara con el subtotal después de promociones. El badge "ENVÍO GRATIS" se arma con una promoción `FREE_SHIPPING_OVER` de mínimo 0 asociada al tag (ver ADR-003).
   - P-10: se puede cancelar desde `PENDING_PAYMENT`, `PAID` y `PREPARING`; si el pedido estaba pagado, el stock se repone. La devolución del dinero se registra como nota.
   - P-11: la barra superior muestra "Seguí tu pedido" y WhatsApp.
   - P-12: el comprobante se envía por WhatsApp con el número de pedido precargado.
