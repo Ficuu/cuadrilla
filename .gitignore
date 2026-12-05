@@ -1,0 +1,35 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno y configuración local
+.env
+.env.*
+!.env.example
+
+# Salidas de build
+dist/
+build/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Credenciales y secretos
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+credentials*.json
+*credentials*
+*secret*
+service-account*.json
+.npmrc
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
