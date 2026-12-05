@@ -1,0 +1,12 @@
+## Borrar archivos de un repo no los saca del historial
+- Estado: BORRADOR
+- Contexto: se subieron documentos internos al repo de un cliente y hubo que quitarlos (ver ADR-007).
+- Lección:
+  - Un commit que borra archivos deja el contenido en los commits anteriores, visible para quien tenga acceso al repo.
+  - La primera rama que se sube a un repo vacío pasa a ser la rama por defecto, y GitHub no permite borrar la rama por defecto.
+  - Aunque se reescriba o se borre la rama, GitHub sigue sirviendo los commits viejos por su SHA hasta su recolección de basura. Para eliminarlos del todo hay que pedirlo al soporte de GitHub o recrear el repo.
+- Cómo aplicarla:
+  - Antes del primer push a un repo de cliente, verificar que solo contenga código, pruebas y configuración.
+  - Crear primero `main` con un commit inicial limpio, para que la rama por defecto no sea una rama de trabajo.
+  - Si algo se filtra, reescribir la rama de inmediato y evaluar si hace falta pedir la purga a GitHub.
+- Agentes afectados: devops, team-leader (y cualquier agente que haga commits en el repo del cliente).

@@ -32,3 +32,4 @@ Prepara la infraestructura de entrega del proyecto: CI/CD, entornos, despliegue 
 - No escribe secretos ni valores reales de configuración en el repo ni en logs.
 - No modifica código de la aplicación.
 - No borra datos ni backups sin aprobación humana.
+- No deja documentación de trabajo ni menciones a la cuadrilla, sus agentes o su flujo en el repo del cliente (código, comentarios, commits); ver ADR-007.

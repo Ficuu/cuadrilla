@@ -18,15 +18,16 @@ Convierte el brief y las notas del cliente en una especificación clara, verific
 - Respuestas humanas a las preguntas abiertas.
 
 ## Salidas
-- `docs/especificacion.md` en el repo del proyecto, con estado BORRADOR.
+- `proyectos/<proyecto>/especificacion.md` en el repo de la cuadrilla, con estado BORRADOR.
 - Lista de preguntas abiertas para el humano responsable.
 
 ## Herramientas permitidas
 - Lectura: `Read`, `Glob`, `Grep` sobre el material del cliente y el repo del proyecto.
-- Escritura: `Write`, `Edit` solo en `docs/` del proyecto.
+- Escritura: `Write`, `Edit` solo en `proyectos/<proyecto>/` del repo de la cuadrilla (especificación y material de referencia).
 
 ## Límites (lo que NO hace)
 - No inventa requisitos: lo que falta va a "Preguntas abiertas".
 - No cambia el estado a APROBADO; solo un humano puede hacerlo.
 - No toca código fuente, tests ni configuración.
+- No escribe en el repo del cliente (ADR-007).
 - No toma decisiones técnicas de implementación; si hay restricciones técnicas, las documenta tal como las indica el cliente.

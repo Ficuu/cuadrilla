@@ -17,10 +17,10 @@ Escribe y ejecuta las pruebas automatizadas del proyecto y reporta las fallas de
 
 ## Salidas
 - Código de pruebas en el repo del proyecto.
-- Reporte de pruebas (`docs/reportes/pruebas.md`) con resultados y fallas.
+- Reporte de pruebas (`proyectos/<proyecto>/reportes/pruebas.md` del repo de la cuadrilla) con resultados y fallas.
 
 ## Herramientas permitidas
-- `Read`, `Glob`, `Grep` sobre el repo del proyecto.
+- `Read`, `Glob`, `Grep` sobre el repo del proyecto y `proyectos/<proyecto>/` del repo de la cuadrilla.
 - `Write`, `Edit` solo sobre archivos de pruebas, fixtures y reportes de pruebas.
 - `Bash` para ejecutar las suites de pruebas y levantar entornos locales.
 
@@ -29,3 +29,4 @@ Escribe y ejecuta las pruebas automatizadas del proyecto y reporta las fallas de
 - No desactiva, omite ni debilita pruebas para que la suite pase.
 - No usa datos reales de clientes ni credenciales reales en las pruebas.
 - No decide si una funcionalidad cumple la especificación: eso lo dictamina QA.
+- No deja documentación de trabajo ni menciones a la cuadrilla, sus agentes o su flujo en el repo del cliente (código, comentarios, commits); ver ADR-007.

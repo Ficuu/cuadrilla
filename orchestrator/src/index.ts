@@ -33,6 +33,7 @@ async function main(): Promise<void> {
   const runner = new DryRunRunner();
   const result = await runner.run(agents.get("analista")!, {
     projectRepo: "<ruta-al-repo-del-proyecto>",
+    projectDocs: path.join(repoRoot, "proyectos", "<proyecto>"),
     instructions: "Redactar la especificación a partir del brief",
   });
   console.log(`\nEjemplo de ejecución: ${result.summary}`);

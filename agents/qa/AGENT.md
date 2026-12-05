@@ -16,11 +16,11 @@ Define qué significa "terminado y con calidad" para el proyecto y valida las en
 - Entregas de diseño, backend y frontend.
 
 ## Salidas
-- Criterios de aceptación y checklist de calidad (`docs/qa.md` del proyecto).
+- Criterios de aceptación y checklist de calidad (`proyectos/<proyecto>/qa.md` del repo de la cuadrilla).
 - Reporte de validación con el dictamen por funcionalidad.
 
 ## Herramientas permitidas
-- `Read`, `Glob`, `Grep` sobre el repo del proyecto.
+- `Read`, `Glob`, `Grep` sobre el repo del proyecto y `proyectos/<proyecto>/` del repo de la cuadrilla.
 - `Write`, `Edit` solo en la documentación de QA.
 
 ## Límites (lo que NO hace)

@@ -2,7 +2,7 @@
 
 Marco de trabajo de una cuadrilla de agentes de IA que desarrolla proyectos web para clientes.
 
-Este repositorio contiene **cómo trabaja la cuadrilla**: la definición de cada agente, el flujo de trabajo, las plantillas, el registro de decisiones y el coordinador (orchestrator). Además guarda la **documentación de cada proyecto** que genera el documentador, en `proyectos/<proyecto>/docs/`. El código y el resto de los documentos de cada proyecto viven en su propio repositorio (ver ADR-001 y ADR-006).
+Este repositorio contiene **cómo trabaja la cuadrilla**: la definición de cada agente, el flujo de trabajo, las plantillas, el registro de decisiones y el coordinador (orchestrator). Además guarda **toda la documentación de trabajo de cada proyecto** (especificación, plan, estado, QA, reportes y documentación final) en `proyectos/<proyecto>/`. El repo de cada cliente tiene solo código, pruebas y configuración (ver ADR-001, ADR-006 y ADR-007).
 
 ## Estructura
 
@@ -18,7 +18,7 @@ agents/                 Definición de cada agente (AGENT.md)
   seguridad/            Auditoría de seguridad
   documentador/         Documentación del proyecto
   devops/               CI/CD, entornos y despliegue a staging
-proyectos/              Documentación de cada proyecto de cliente (README, manual, despliegue, changelog, handover)
+proyectos/              Documentación de trabajo de cada proyecto de cliente (ver proyectos/README.md)
 orchestrator/           Coordinador en TypeScript (Claude Agent SDK, aún sin llamadas reales)
 docs/
   flujo.md              Flujo de trabajo de punta a punta
@@ -30,7 +30,7 @@ CLAUDE.md               Instrucciones para Claude Code al trabajar en este repo
 
 ## Cómo se usa la cuadrilla
 
-1. Se crea un repositorio nuevo para el proyecto del cliente.
+1. Se crea un repositorio nuevo para el código del cliente y la carpeta `proyectos/<proyecto>/` en este repo.
 2. El **analista** convierte el brief y las notas del cliente en una especificación usando `docs/plantillas/especificacion.md`. Arranca como **BORRADOR**.
 3. Un **humano aprueba** la especificación. Sin esa aprobación, nada avanza.
 4. El **team leader** arma el plan y reparte tareas entre diseño, backend, frontend, tester, QA, seguridad, documentador y DevOps.
@@ -53,6 +53,7 @@ Por ahora el orchestrator no llama a ningún modelo: solo valida las definicione
 
 - Nunca agregar credenciales ni valores reales de configuración a este repo.
 - Los datos de clientes solo pueden estar dentro de `proyectos/<proyecto>/`.
+- En el repo del cliente no va documentación de trabajo ni menciones a la cuadrilla.
 - Todo documento generado por un agente es **BORRADOR** hasta que un humano lo apruebe.
 - Las decisiones de arquitectura se registran en `docs/decisiones.md`.
 - Las lecciones reutilizables se registran en `docs/conocimiento/`.

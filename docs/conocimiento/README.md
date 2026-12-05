@@ -21,3 +21,4 @@ Lecciones generales y reutilizables aprendidas en los proyectos. **Sin datos de 
 ## Lecciones
 
 - [`npm audit` no revisa al propio npm](2026-12-05-npm-audit-no-revisa-npm.md) — BORRADOR
+- [Borrar archivos de un repo no los saca del historial](2026-12-05-borrar-de-un-repo-no-borra-el-historial.md) — BORRADOR
