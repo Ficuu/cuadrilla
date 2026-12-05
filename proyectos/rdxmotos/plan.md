@@ -1,6 +1,6 @@
 # Plan de trabajo y de archivos: Tienda RDX Motos
 
-> **Estado:** BORRADOR · Se adelanta a pedido del cliente. Se confirma cuando la especificación (`especificacion.md`) esté APROBADA; hasta entonces no se escribe código.
+> **Estado:** BORRADOR · Vigente: la especificación (`especificacion.md`) fue APROBADA el 2026-12-05.
 > Los números P-NN remiten a las preguntas abiertas de la especificación.
 
 ## 1. Estructura de archivos del repo del cliente
@@ -118,7 +118,7 @@ rdxmotos/
 Datos bancarios, costo de envío, umbral, retiro en el local (habilitado, dirección, horarios, instrucciones), efectivo habilitado, descuentos por transferencia y por efectivo, teléfono y WhatsApp **no** van en env: viven en `store_settings`.
 
 ## 3. Decisiones técnicas propuestas
-Se registran en `decisiones.md` de esta carpeta como PROPUESTA cuando se apruebe la especificación.
+Registradas en `decisiones.md` de esta carpeta (ADR-001 a ADR-007, PROPUESTA). Los supuestos para las preguntas abiertas están en ADR-008.
 
 1. **Dinero en enteros (centavos)** en toda la lógica; en la base, `Decimal(14,2)`. Conversión solo al leer/escribir la base y al mostrar.
 2. **Motor de precios puro** (`lib/pricing`), sin acceso a base, usado por el carrito (vista previa) y por el servidor (fuente de verdad al crear el pedido). Es lo que cubren los tests de totales, 2x1 y envío gratis.
@@ -162,8 +162,8 @@ Verificación hecha: `prisma validate`, `prisma migrate dev` sobre PostgreSQL 16
 |---|-------|-------------|------------|------------------|
 | T-01 | Base del proyecto: Next, TS, ESLint, Vitest, Docker dev, `.env.example`, cliente de Prisma sobre el esquema ya creado, seed | DevOps + Backend | — | `docker compose up` levanta app y base; `npm run check` y `npm test` pasan |
 | T-02 | Tokens y componentes base desde `referencia-visual.md` | Diseño | Aprobación | `diseno.md` de esta carpeta y variables CSS en el repo del cliente |
-| T-03 | Motor de precios, promociones y descuento por medio de pago, con tests | Backend + Tester | T-01, P-03, P-06, P-08, P-29 | Tests de totales, 2x1 y envío gratis en verde |
-| T-04 | Máquina de estados (envío y retiro en el local), creación de pedido, stock en `PAID`, con tests | Backend + Tester | T-01, P-04, P-10, P-28 | Tests de transiciones en verde |
+| T-03 | Motor de precios, promociones y descuento por medio de pago, con tests | Backend + Tester | T-01 | Tests de totales, 2x1 y envío gratis en verde |
+| T-04 | Máquina de estados (envío y retiro en el local), creación de pedido, stock en `PAID`, vencimiento, con tests | Backend + Tester | T-01 | Tests de transiciones en verde |
 | T-05 | Auth de admin, sesión, rate limit, cabeceras | Backend | T-01 | Login, logout y bloqueo por intentos verificados |
 | T-06 | Cliente de Correo (`auth`, `orders`, `cancel`, `labels`, `tracking`, `agencies`) y parser de tracking con tests | Backend | T-01, P-18 | Tests del parser en verde; `GET /auth` OK en test |
 | T-07 | Tienda: home, listados, búsqueda, ficha, carrito, checkout, pedido, seguimiento, políticas | Frontend | T-02, T-03, T-04 | Criterios F-01 a F-07 cumplidos |
