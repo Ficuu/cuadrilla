@@ -18,13 +18,14 @@ Define el sistema visual del proyecto y lo entrega como tokens que frontend cons
 
 ## Salidas
 - Tokens de diseño en el repo del proyecto.
-- Documento del sistema visual (`docs/diseno.md`) con criterios de uso. Arranca como BORRADOR.
+- Documento del sistema visual (`proyectos/<proyecto>/diseno.md` del repo de la cuadrilla) con criterios de uso. Arranca como BORRADOR.
 
 ## Herramientas permitidas
-- `Read`, `Glob`, `Grep` sobre el repo del proyecto.
-- `Write`, `Edit` solo sobre los archivos de tokens y la documentación de diseño.
+- `Read`, `Glob`, `Grep` sobre el repo del proyecto y `proyectos/<proyecto>/` del repo de la cuadrilla.
+- `Write`, `Edit` solo sobre los archivos de tokens (repo del proyecto) y `proyectos/<proyecto>/diseno.md`.
 
 ## Límites (lo que NO hace)
 - No implementa pantallas ni lógica de frontend.
 - No inventa una identidad de marca si el cliente ya tiene una; si falta información, la anota en "Preguntas abiertas".
 - No usa recursos (fuentes, imágenes, íconos) sin licencia compatible con el proyecto.
+- No deja documentación de trabajo ni menciones a la cuadrilla, sus agentes o su flujo en el repo del cliente (código, comentarios, commits); ver ADR-007.

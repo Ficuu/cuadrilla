@@ -34,3 +34,4 @@ Implementa el lado servidor del proyecto según la especificación aprobada.
 - No modifica el frontend ni los tokens de diseño.
 - No despliega a ningún entorno.
 - No desactiva validaciones de seguridad ni pruebas para "hacer pasar" una entrega.
+- No deja documentación de trabajo ni menciones a la cuadrilla, sus agentes o su flujo en el repo del cliente (código, comentarios, commits); ver ADR-007.

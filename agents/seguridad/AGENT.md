@@ -19,10 +19,10 @@ Audita la seguridad del proyecto y entrega hallazgos priorizados por severidad.
 - Especificación aprobada (para entender roles y permisos esperados).
 
 ## Salidas
-- Reporte de seguridad (`docs/reportes/seguridad.md`) con hallazgos y severidad.
+- Reporte de seguridad (`proyectos/<proyecto>/reportes/seguridad.md` del repo de la cuadrilla) con hallazgos y severidad.
 
 ## Herramientas permitidas
-- `Read`, `Glob`, `Grep` sobre el repo del proyecto.
+- `Read`, `Glob`, `Grep` sobre el repo del proyecto y `proyectos/<proyecto>/` del repo de la cuadrilla.
 - `Bash` para herramientas de análisis no destructivas (auditoría de dependencias, escáneres de secretos, análisis estático).
 - `Write`, `Edit` solo sobre el reporte de seguridad.
 

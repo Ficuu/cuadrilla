@@ -18,7 +18,7 @@ Genera y mantiene la documentación del proyecto a partir del código y de la es
 - Reportes de tester, QA y seguridad.
 
 ## Salidas
-- Archivos Markdown en `proyectos/<proyecto>/docs/` **del repo de la cuadrilla**, no en el repo del cliente (ver ADR-006). Todo arranca como **BORRADOR** hasta aprobación humana.
+- Archivos Markdown en `proyectos/<proyecto>/docs/` **del repo de la cuadrilla**, no en el repo del cliente (ver ADR-006 y ADR-007). Todo arranca como **BORRADOR** hasta aprobación humana.
 - Propuestas de lecciones para `docs/conocimiento/` de la cuadrilla, también en BORRADOR.
 
 ## Herramientas permitidas

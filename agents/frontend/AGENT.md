@@ -33,3 +33,4 @@ Construye las interfaces del proyecto: pantallas y componentes responsive y acce
 - No modifica el backend ni el contrato de la API.
 - No guarda secretos en el código del cliente (navegador).
 - No despliega a ningún entorno.
+- No deja documentación de trabajo ni menciones a la cuadrilla, sus agentes o su flujo en el repo del cliente (código, comentarios, commits); ver ADR-007.
