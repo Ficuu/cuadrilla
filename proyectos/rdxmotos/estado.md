@@ -27,8 +27,8 @@
 | T-04 | Máquina de estados, creación de pedido, stock, vencimiento | Hecha (PR #2); la cancelación periódica corre cada 10 min desde PR #3 |
 | T-05 | Auth de admin, sesión, rate limit, cabeceras | Hecha (PR #3). La duración de la sesión (12 h) es una constante del código, no un valor editable |
 | T-06 | Cliente de Correo Argentino | Pendiente: requiere habilitar el host del ambiente de test y las credenciales (P-18) |
-| T-07 | Tienda pública | Pendiente |
-| T-08 | Panel | Hecha en lo que no depende de Correo (PR #3): F-08, F-09, F-11 y F-13 completos; F-10 completo en el panel (ocultar tags fuera de vigencia es de la tienda, T-07); F-12 solo con despacho manual (número de seguimiento cargado a mano), link de seguimiento y WhatsApp. Faltan alta por API, etiqueta, tracking y cancelación en Correo (T-06) |
+| T-07 | Tienda pública | Hecha (PR #5 del repo del cliente): F-01 a F-07, F-14 y F-15. El envío a sucursal (F-04) está oculto en el checkout hasta tener el listado de sucursales (T-06). El seguimiento muestra "Sin seguimiento disponible" mientras no haya eventos de Correo |
+| T-08 | Panel | Hecha en lo que no depende de Correo (PR #3): F-08 a F-11 y F-13 completos (la tienda oculta los tags fuera de vigencia desde PR #5); F-12 solo con despacho manual (número de seguimiento cargado a mano), link de seguimiento y WhatsApp. Faltan alta por API, etiqueta, tracking y cancelación en Correo (T-06) |
 | T-09 a T-12 | Ver `plan.md` | Pendientes |
 
 ## Historial
@@ -41,3 +41,4 @@
 - 2026-12-05: P-32 respondida (48 h). Especificación APROBADA v1.0. Decisiones del proyecto registradas (ADR-001 a ADR-008). Arranca el desarrollo.
 - 2026-12-05: T-01, T-03 y T-04 terminadas: base Next.js + Docker de desarrollo, motor de precios y lógica de pedidos; 65 tests (52 unitarios, 13 de integración) en verde. Mergeado en `main` del repo del cliente.
 - 2026-12-05: T-02, T-05 y T-08 (sin la parte de Correo) terminadas: identidad visual, login y sesión del panel, y panel completo de pedidos, catálogo, tags, promociones, carrusel, páginas, suscriptores y configuración. Despacho manual con número de seguimiento. Ajuste de contraste del rojo del botón y de los bordes (ver `diseno.md`). 117 tests (102 unitarios, 15 de integración) en verde; recorrido en Chromium sin errores. Mergeado en `main` del repo del cliente (PR #3 y #4).
+- 2026-12-05: T-07 terminada: tienda pública con home, listados, búsqueda, ficha, carrito recalculado en el servidor, checkout, página del pedido, seguimiento por número y email, páginas de contenido, contacto, sitemap y robots. La configuración suma beneficios de la home y ciudad. 138 tests (120 unitarios, 18 de integración) en verde; recorrido de compra en Chromium (escritorio y celular) sin errores y sin datos personales en el pedido ni en el seguimiento. Mergeado en `main` del repo del cliente (PR #5).
