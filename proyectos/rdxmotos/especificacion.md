@@ -3,7 +3,7 @@
 > **Estado:** BORRADOR
 > <!-- BORRADOR / APROBADO. Solo un humano puede cambiarlo a APROBADO. -->
 >
-> **Versión:** 0.4 · **Autor:** Analista · **Aprobado por:** — · **Fecha de aprobación:** —
+> **Versión:** 0.5 · **Autor:** Analista · **Aprobado por:** — · **Fecha de aprobación:** —
 
 ## Objetivo
 Reemplazar la tienda actual en Tiendanube por una web propia de venta de cascos e indumentaria de moto, que cobre solo por **transferencia bancaria** o **efectivo** y tenga un panel para gestionar catálogo, pedidos y envíos por **Correo Argentino**.
@@ -182,7 +182,7 @@ Como administrador, quiero ofrecer opcionalmente un descuento por pagar con tran
 - [ ] El descuento se calcula sobre el **subtotal de productos ya descontadas las promociones** (2x1, porcentaje) y se suma a ellas; no se aplica sobre el envío (P-29).
 - [ ] Al elegir el medio de pago en el checkout, el total se recalcula y el descuento aparece como una línea aparte. El cálculo lo hace el servidor.
 - [ ] El pedido guarda el porcentaje y el monto descontado vigentes al crearlo; un cambio posterior en la configuración no altera pedidos existentes.
-- [ ] Si la ficha de producto muestra el precio con descuento por transferencia como referencia, depende de P-31.
+- [ ] La ficha de producto, las tarjetas de producto y el carrito muestran solo el precio de lista: el descuento por medio de pago aparece recién en el checkout, al elegir el medio de pago (P-31).
 
 ## Pantallas principales
 
@@ -252,7 +252,7 @@ Indicadas por el cliente:
 | P-28 | **Estados de un pedido con retiro**: no pasa por `SHIPPED`. Propuesta: `PENDING_PAYMENT → PAID → PREPARING → DELIVERED`; si paga en efectivo al retirar, el admin marca `PAID` y `DELIVERED` en el mismo momento. | Cliente | Propuesta aceptada (F-11). | Respondida |
 | P-29 | **Alcance del descuento por medio de pago**: ¿sobre qué base se calcula y se combina con las promociones? | Cliente | Sobre el subtotal ya descontadas las promociones; se suma a ellas. No aplica al envío. | Respondida |
 | P-30 | **Retiro en el local**: ¿hay que avisarle al comprador cuando el pedido está listo para retirar? | Cliente | Sí, pero se gestiona por fuera de este sistema (fuera de alcance). El plazo para retirar sigue en P-05. | Respondida |
-| P-31 | ¿La ficha de producto muestra el precio con descuento por transferencia como referencia ("$X con transferencia"), como hace Tiendanube? | Cliente | | Abierta |
+| P-31 | ¿La ficha de producto muestra el precio con descuento por transferencia como referencia ("$X con transferencia"), como hace Tiendanube? | Cliente | No: solo el precio de lista. | Respondida |
 
 ### Contenido, datos y operación
 
@@ -276,6 +276,7 @@ Indicadas por el cliente:
 | 0.2     | 2026-12-05 | Analista | P-02 respondida: efectivo solo con retiro en el local, configurable. Se reescribe F-06, se ajustan F-04, F-13 y P-04, y se agregan P-27 y P-28 | — |
 | 0.3     | 2026-12-05 | Analista | P-09, P-27 y P-28 respondidas: retiro en el local con efectivo o transferencia, descuento opcional por medio de pago (nueva F-15) y estados por forma de entrega. Se agregan P-29 y P-30. La especificación pasa al repo de la cuadrilla | — |
 | 0.4     | 2026-12-05 | Analista | P-29 y P-30 respondidas: descuento sobre el subtotal con promociones, sin envío; aviso de retiro fuera de alcance. Se agrega P-31 | — |
+| 0.5     | 2026-12-05 | Analista | P-31 respondida: la ficha muestra solo el precio de lista; el descuento por medio de pago se ve en el checkout | — |
 
 ## Estado
 **BORRADOR**
