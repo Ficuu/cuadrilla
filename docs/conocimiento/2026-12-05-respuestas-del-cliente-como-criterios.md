@@ -1,0 +1,12 @@
+## Las respuestas del cliente se pierden si no se convierten en criterios
+- Estado: BORRADOR
+- Contexto: especificaciones que se aprueban después de varias rondas de preguntas, donde una respuesta corta ("No, solo el precio de lista") modifica una pantalla que se construye más adelante.
+- Lección:
+  - La respuesta quedó en la tabla de preguntas y como criterio dentro de otra funcionalidad, no en la de la pantalla afectada.
+  - Al construir la pantalla se siguió la referencia visual de la tienda vieja, que mostraba lo contrario.
+  - La desviación apareció recién al derivar los criterios de QA.
+- Cómo aplicarla:
+  - Al responder una pregunta, agregar el criterio en **todas** las funcionalidades que toca, no solo en la que originó la pregunta.
+  - Antes de construir una pantalla, buscar en la especificación su ruta y su nombre (por ejemplo, "ficha", "carrito") para encontrar criterios dispersos.
+  - QA deriva sus criterios en paralelo al desarrollo, no al final.
+- Agentes afectados: analista, frontend, qa.

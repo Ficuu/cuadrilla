@@ -13,6 +13,7 @@
 | `especificacion.md` | APROBADO v1.0 |
 | `referencia-visual.md` | BORRADOR |
 | `diseno.md` | BORRADOR |
+| `qa.md` | BORRADOR v0.1 |
 | `plan.md` | BORRADOR (vigente) |
 | `decisiones.md` | ADR-001 a ADR-008 en PROPUESTA |
 
@@ -29,7 +30,8 @@
 | T-06 | Cliente de Correo Argentino | Pendiente: requiere habilitar el host del ambiente de test y las credenciales (P-18) |
 | T-07 | Tienda pública | Hecha (PR #5 del repo del cliente): F-01 a F-07, F-14 y F-15. El envío a sucursal (F-04) está oculto en el checkout hasta tener el listado de sucursales (T-06). El seguimiento muestra "Sin seguimiento disponible" mientras no haya eventos de Correo |
 | T-08 | Panel | Hecha en lo que no depende de Correo (PR #3): F-08 a F-11 y F-13 completos (la tienda oculta los tags fuera de vigencia desde PR #5); F-12 solo con despacho manual (número de seguimiento cargado a mano), link de seguimiento y WhatsApp. Faltan alta por API, etiqueta, tracking y cancelación en Correo (T-06) |
-| T-09 a T-12 | Ver `plan.md` | Pendientes |
+| T-09 | Criterios de aceptación y checklist | Hecha: `qa.md` en BORRADOR v0.1, con 8 inconsistencias y 5 preguntas de QA. La inconsistencia 1 (descuento por medio de pago visible en ficha y carrito, contra P-31) ya está corregida (PR #6 del repo del cliente) |
+| T-10 a T-12 | Ver `plan.md` | Pendientes. Antes de T-10, el tester arma la suite E2E de `qa.md` (sección 3) y publica `reportes/pruebas.md` |
 
 ## Historial
 - 2026-12-05: relevamiento de la tienda actual, especificación v0.1, referencia visual y plan de archivos (escritos en el repo del cliente).
@@ -42,3 +44,4 @@
 - 2026-12-05: T-01, T-03 y T-04 terminadas: base Next.js + Docker de desarrollo, motor de precios y lógica de pedidos; 65 tests (52 unitarios, 13 de integración) en verde. Mergeado en `main` del repo del cliente.
 - 2026-12-05: T-02, T-05 y T-08 (sin la parte de Correo) terminadas: identidad visual, login y sesión del panel, y panel completo de pedidos, catálogo, tags, promociones, carrusel, páginas, suscriptores y configuración. Despacho manual con número de seguimiento. Ajuste de contraste del rojo del botón y de los bordes (ver `diseno.md`). 117 tests (102 unitarios, 15 de integración) en verde; recorrido en Chromium sin errores. Mergeado en `main` del repo del cliente (PR #3 y #4).
 - 2026-12-05: T-07 terminada: tienda pública con home, listados, búsqueda, ficha, carrito recalculado en el servidor, checkout, página del pedido, seguimiento por número y email, páginas de contenido, contacto, sitemap y robots. La configuración suma beneficios de la home y ciudad. 138 tests (120 unitarios, 18 de integración) en verde; recorrido de compra en Chromium (escritorio y celular) sin errores y sin datos personales en el pedido ni en el seguimiento. Mergeado en `main` del repo del cliente (PR #5).
+- 2026-12-05: T-09 terminada: `qa.md` (BORRADOR) con criterios verificables por funcionalidad, checklist de calidad, casos para el tester, inconsistencias y preguntas. La revisión encontró que la ficha y el carrito mostraban el descuento por medio de pago, contra P-31; corregido y mergeado en el repo del cliente (PR #6). Sin dictámenes hasta tener el reporte del tester; F-12 bloqueada por T-06 y P-18.
