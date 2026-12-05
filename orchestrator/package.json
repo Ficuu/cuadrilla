@@ -5,14 +5,14 @@
   "description": "Coordinador de la cuadrilla de agentes (esqueleto, sin llamadas reales a modelos)",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   },
   "scripts": {
     "start": "tsx src/index.ts",
     "check": "tsc --noEmit"
   },
   "devDependencies": {
-    "@types/node": "^22.20.7",
+    "@types/node": "^26.6.11",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   }

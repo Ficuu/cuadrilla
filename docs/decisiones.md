@@ -26,7 +26,7 @@ Cada decisión sigue el formato: contexto, decisión, consecuencias y estado (PR
 - Fecha: 2026-12-05
 - Estado: ACEPTADA
 - Contexto: el coordinador se construirá sobre Claude Agent SDK, que tiene SDK oficial para TypeScript y Python.
-- Decisión: usar TypeScript (Node.js ≥ 22, módulos ES, `tsx` para ejecutar sin build).
+- Decisión: usar TypeScript (Node.js ≥ 26, la LTS activa, fijada en `.nvmrc`; módulos ES, `tsx` para ejecutar sin build).
 - Consecuencias: tipado estático para las definiciones de agentes y el flujo; mismo ecosistema que la mayoría de los proyectos web de clientes.
 
 ## ADR-003: Sin dependencia del Claude Agent SDK hasta implementar llamadas reales
