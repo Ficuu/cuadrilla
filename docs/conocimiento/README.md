@@ -1,0 +1,23 @@
+# Conocimiento de la cuadrilla
+
+Lecciones generales y reutilizables aprendidas en los proyectos. **Sin datos de clientes**: ni nombres, ni dominios, ni credenciales, ni detalles identificables.
+
+## Cómo agregar una lección
+
+1. Crear un archivo `AAAA-MM-DD-tema-corto.md` en esta carpeta (o agregar una entrada abajo si es breve).
+2. Usar el formato:
+
+```
+## Título de la lección
+- Estado: BORRADOR | APROBADO
+- Contexto: en qué tipo de situación aplica (genérico).
+- Lección: qué aprendimos.
+- Cómo aplicarla: acción concreta para la próxima vez.
+- Agentes afectados: qué AGENT.md podría actualizarse.
+```
+
+3. Las lecciones propuestas por agentes arrancan como **BORRADOR** hasta que un humano las apruebe.
+
+## Lecciones
+
+_Todavía no hay lecciones registradas._
