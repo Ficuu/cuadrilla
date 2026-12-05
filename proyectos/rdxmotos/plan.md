@@ -122,14 +122,15 @@ Se registran en `decisiones.md` de esta carpeta como PROPUESTA cuando se apruebe
 
 1. **Dinero en enteros (centavos)** en toda la lógica; conversión solo al leer/escribir la base y al mostrar.
 2. **Motor de precios puro** (`lib/pricing`), sin acceso a base, usado por el carrito (vista previa) y por el servidor (fuente de verdad al crear el pedido). Es lo que cubren los tests de totales, 2x1 y envío gratis.
-3. **2x1 por unidades**: se expanden las líneas en unidades, se agrupan por alcance de la promoción (P-06), se ordenan por precio y se bonifican `floor(n / X) * (X − Y)` unidades, empezando por las más baratas (propuesta, a confirmar en P-06).
-4. **Sesión de admin en base**: la cookie guarda un id opaco y aleatorio; la base guarda su hash y vencimiento, así el logout y la revocación son inmediatos. Si el esquema no trae tabla de sesiones, se propone agregarla (P-01).
-5. **Rate limit en memoria** (una sola instancia en el VPS), detrás de una interfaz para pasar a Postgres o Redis si se escala.
-6. **Número de pedido** desde una secuencia de Postgres; **token público** de 32 bytes aleatorios en base64url.
-7. **Stock**: al pasar a `PAID`, `UPDATE … SET stock = stock - n WHERE id = … AND stock >= n` por variante dentro de una transacción; si alguna falla, se revierte todo.
-8. **Cliente de Correo**: timeout corto, sin reintento automático de `POST /orders` (para no duplicar envíos), estado del intento guardado antes de llamar. Tracking cacheado unos minutos; sucursales cacheadas 24 h. Cualquier error se traduce en "Sin seguimiento disponible".
-9. **Cabeceras**: CSP, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` y `X-Content-Type-Options` desde `next.config.ts`; HSTS en Caddy.
-10. **Tests** con Vitest.
+3. **Orden de cálculo**: subtotal de productos → promociones (2x1, porcentaje) → descuento por medio de pago sobre ese resultado → envío (gratis por umbral o costo fijo; $0 con retiro) → total.
+4. **2x1 por unidades**: se expanden las líneas en unidades, se agrupan por alcance de la promoción (P-06), se ordenan por precio y se bonifican `floor(n / X) * (X − Y)` unidades, empezando por las más baratas (propuesta, a confirmar en P-06).
+5. **Sesión de admin en base**: la cookie guarda un id opaco y aleatorio; la base guarda su hash y vencimiento, así el logout y la revocación son inmediatos. Si el esquema no trae tabla de sesiones, se propone agregarla (P-01).
+6. **Rate limit en memoria** (una sola instancia en el VPS), detrás de una interfaz para pasar a Postgres o Redis si se escala.
+7. **Número de pedido** desde una secuencia de Postgres; **token público** de 32 bytes aleatorios en base64url.
+8. **Stock**: al pasar a `PAID`, `UPDATE … SET stock = stock - n WHERE id = … AND stock >= n` por variante dentro de una transacción; si alguna falla, se revierte todo.
+9. **Cliente de Correo**: timeout corto, sin reintento automático de `POST /orders` (para no duplicar envíos), estado del intento guardado antes de llamar. Tracking cacheado unos minutos; sucursales cacheadas 24 h. Cualquier error se traduce en "Sin seguimiento disponible".
+10. **Cabeceras**: CSP, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` y `X-Content-Type-Options` desde `next.config.ts`; HSTS en Caddy.
+11. **Tests** con Vitest.
 
 ## 4. Lo que el esquema de Prisma debería cubrir
 Cuando llegue `schema.prisma` (P-01) se contrasta con esta lista; lo que falte se propone como migración y se aprueba antes de aplicarla.
