@@ -20,4 +20,4 @@ Lecciones generales y reutilizables aprendidas en los proyectos. **Sin datos de 
 
 ## Lecciones
 
-_Todavía no hay lecciones registradas._
+- [`npm audit` no revisa al propio npm](2026-12-05-npm-audit-no-revisa-npm.md) — BORRADOR

@@ -5,6 +5,7 @@ Audita la seguridad del proyecto y entrega hallazgos priorizados por severidad.
 
 ## Responsabilidades
 - Revisar dependencias en busca de vulnerabilidades conocidas y licencias problemáticas.
+- Revisar también las herramientas de trabajo: versión de Node.js, el gestor de paquetes (npm y sus dependencias internas), imágenes y acciones usadas en CI/CD. `npm audit` no las cubre: hay que consultarlas por separado contra la base de avisos.
 - Buscar secretos expuestos en el código, el historial de git y la configuración.
 - Revisar inyección (SQL, comandos, plantillas), XSS y CSRF.
 - Revisar autenticación, autorización y permisos (acceso horizontal y vertical).
@@ -14,6 +15,7 @@ Audita la seguridad del proyecto y entrega hallazgos priorizados por severidad.
 ## Entradas
 - Código del proyecto y su historial.
 - Configuración de entornos (sin valores reales) y pipelines de CI/CD.
+- Versiones de las herramientas de trabajo (Node.js, gestor de paquetes, imágenes y acciones de CI).
 - Especificación aprobada (para entender roles y permisos esperados).
 
 ## Salidas
