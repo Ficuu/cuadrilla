@@ -1,0 +1,11 @@
+## Los tests de integración que vacían la base no pueden correr en paralelo
+- Estado: BORRADOR
+- Contexto: suites de tests (por ejemplo, Vitest) con varios archivos de integración que usan la misma base de prueba y la vacían con `TRUNCATE` antes de cada test.
+- Lección:
+  - Cada archivo pasa solo, pero juntos fallan al azar: Vitest corre los archivos en paralelo y uno borra los datos que el otro está usando.
+  - Los errores no apuntan a la causa: aparecen como registros faltantes o claves foráneas rotas.
+- Cómo aplicarla:
+  - Separar los tests en dos proyectos. Los unitarios corren en paralelo y los de integración con `fileParallelism: false`.
+  - Otra opción es usar una base o un esquema por archivo.
+  - Si un test de integración falla solo al correr la suite completa, sospechar primero de la base compartida.
+- Agentes afectados: tester, backend.

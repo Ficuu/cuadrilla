@@ -89,8 +89,35 @@
 - **Acciones que cambian el estado de un pedido:** el resultado se muestra arriba de la página, porque el formulario que la disparó deja de mostrarse.
 - **Acciones destructivas:** botón rojo y confirmación que explica las consecuencias, por ejemplo qué pasa con el stock o con los pedidos ya hechos.
 
-## 6. Pendiente
+## 6. Tienda pública
 
-- **Tienda pública (T-07):** cabecera, barra de promociones, carrusel, grilla de productos, ficha, carrito y checkout sobre estos mismos tokens.
+- **Estructura:**
+  - Barra superior negra con el texto de promoción (editable), "Seguí tu pedido" y WhatsApp.
+  - Cabecera blanca fija en escritorio: logo, menú (Inicio, Productos con desplegable de categorías y marcas, Seguimiento, Contacto), buscador y carrito con contador rojo.
+  - Por debajo de 960 px: menú hamburguesa, y el buscador pasa a ocupar todo el ancho.
+  - Pie gris oscuro (`--color-footer`) en cuatro columnas: navegación y políticas, medios de pago, formas de envío y contacto.
+  - Botón flotante de WhatsApp abajo a la derecha.
+- **Home:**
+  - Carrusel a todo el ancho con proporción 1920 × 720. En celular usa una imagen vertical 4:5 si está cargada.
+  - El carrusel avanza cada 6 s, se pausa con el mouse o el foco y no avanza con "reducir movimiento".
+  - Debajo: hasta 4 beneficios con ícono rojo, "Destacados" con el título de líneas a los costados, y el newsletter sobre `--color-bg-muted`.
+- **Grilla de productos:** 4 columnas, 3 por debajo de 1000 px y 2 en celular.
+  - Cada tarjeta tiene imagen cuadrada con `object-fit: contain`. Al pasar el mouse muestra la segunda foto.
+  - Badges circulares arriba a la izquierda (46 px en celular) y etiqueta negra "Sin stock" abajo a la derecha.
+  - Debajo de la imagen: marca, nombre, precio centrado y texto de promo en el color del tag.
+- **Ficha:** galería de 1,1 fracciones con miniaturas, información a la derecha y una sola columna por debajo de 900 px.
+  - Color y talle se eligen con botones (pills); el elegido va en negro, y los que no tienen stock van tachados y deshabilitados.
+  - Debajo del precio se muestra el precio con transferencia.
+  - La cantidad se elige con un selector − / +.
+- **Carrito y checkout:** contenido a la izquierda y resumen fijo de 360 px a la derecha.
+  - Los descuentos van en verde (`--color-success`) como líneas aparte; el total va arriba de un separador.
+  - El checkout tiene tres tarjetas numeradas (datos, entrega, pago). Las opciones son tarjetas con radio, y la elegida lleva borde negro.
+- **Pedido y seguimiento:**
+  - Los datos bancarios van en una lista con botones para copiar el monto, el alias y el CBU.
+  - El plazo de pago va en un aviso amarillo y el comprobante se envía con un botón verde de WhatsApp.
+  - Los pasos del pedido se muestran en una línea horizontal con puntos rojos al completarse, y en vertical en celular.
+
+## 7. Pendiente
+
 - **Logo vectorial (P-20):** hoy se usa el WEBP de la tienda actual.
 - **Revisión del sistema visual por el humano responsable.** Sobre todo el ajuste del rojo del botón y el aviso de contraste en el tag "2X1".
