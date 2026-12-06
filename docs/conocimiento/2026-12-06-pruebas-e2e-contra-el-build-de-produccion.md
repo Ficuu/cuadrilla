@@ -1,0 +1,18 @@
+## Las pruebas en navegador tienen que correr contra el build de producción
+- Estado: BORRADOR
+- Contexto: suite end-to-end (por ejemplo, Playwright) de una app Next.js con sesión por cookie, formularios que recalculan en el servidor y panel de administración.
+- Lección:
+  - Varias fallas solo aparecen con `NODE_ENV=production`.
+    - Una cookie con prefijo `__Host-` (y `Secure`) solo existe en producción. Borrarla con un simple `delete` no funciona: el navegador rechaza cualquier cambio que no repita `Secure` y `Path=/`.
+    - Los tests unitarios de la sesión no lo detectan.
+  - Un valor recalculado con espera previa (debounce) queda viejo durante la espera. Si la interfaz mezcla lo que el usuario acaba de elegir con el último resultado del servidor, muestra datos incoherentes, y el botón de confirmar sigue habilitado.
+  - axe encuentra contrastes bajos en colores "de marca" (por ejemplo, blanco sobre el verde de WhatsApp) que a simple vista parecen correctos.
+  - En CSS grid, una columna `1fr` crece hasta el ancho mínimo de su contenido (una tabla). En celular desborda toda la página aunque la tabla tenga su propio contenedor con scroll. `minmax(0, 1fr)` lo evita.
+  - La navegación del cliente de Next.js es asíncrona: hacer clic en un link y escribir enseguida puede llenar el formulario de la página anterior. Hay que esperar la URL nueva antes de interactuar.
+- Cómo aplicarla:
+  - Correr la suite E2E contra `node .next/standalone/server.js` (o `next start`) con `NODE_ENV=production`, nunca contra `next dev`.
+  - Darle a cada test datos de referencia propios (vaciar y sembrar la base) y una IP propia (`X-Forwarded-For`) si hay límites de intentos en memoria.
+  - Para cada valor que se recalcula con espera, comparar "para qué selección es el resultado" con la selección actual. Mientras no coincidan, deshabilitar la confirmación.
+  - Incluir en la suite: axe por pantalla (impacto serio o crítico), ausencia de scroll horizontal a 360 px y cabeceras de seguridad.
+  - Después de un clic que navega, usar `waitForURL` antes de llenar campos.
+- Agentes afectados: tester, frontend, seguridad.

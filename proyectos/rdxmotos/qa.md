@@ -3,7 +3,7 @@
 > **Estado:** BORRADOR
 > <!-- BORRADOR / APROBADO. Solo un humano puede cambiarlo a APROBADO. -->
 >
-> **Versión:** 0.1 · **Autor:** QA · **Fecha:** 2026-12-05
+> **Versión:** 0.2 · **Autor:** QA · **Fecha:** 2026-12-06
 > **Base:** `especificacion.md` APROBADA v1.0 y los supuestos de ADR-008 (`decisiones.md`, en PROPUESTA).
 
 ## Cómo se usa este documento
@@ -16,7 +16,7 @@
   - **E2E**: navegador automatizado.
   - **M**: revisión manual o inspección del código o la configuración.
   - **C**: ambiente de test de Correo Argentino.
-- **Dictamen:** cumple / no cumple / bloqueada. Se emite por funcionalidad y solo con la evidencia del tester en `reportes/pruebas.md`. Hasta que exista ese reporte, el dictamen es "sin dictamen" (sección 6).
+- **Dictamen:** cumple / no cumple / bloqueada. Se emite por funcionalidad y solo con la evidencia del tester en `reportes/pruebas.md` (sección 6). Si un criterio está bloqueado y el resto cumple, el dictamen es "cumple" con el criterio excluido nombrado en la nota.
 - Datos de prueba de referencia para los ejemplos:
   - Casco de $89.990 con variantes Negro M (stock 3) y Rojo L (stock 1), y tag "2X1" asociado a una promoción "llevá 2 pagá 1".
   - Envío de $9.000, umbral de envío gratis de $150.000, transferencia con 10 % y efectivo con 15 %.
@@ -194,20 +194,20 @@ Los ítems marcados **(propuesta)** son objetivos de calidad que la especificaci
 
 ### Seguridad (restricciones técnicas de la especificación)
 - [ ] Todo input del servidor (server actions, route handlers, query strings) se valida con zod antes de usarse.
-- [ ] Rate limit en login y en checkout (CA-04-11, CA-08-05).
-- [ ] Ningún dato de tarjeta (CA-04-12).
-- [ ] Secretos solo en variables de entorno, todas documentadas en `.env.example` sin valores reales. `.env` está en `.gitignore` y nunca se commiteó.
-- [ ] Cabeceras de seguridad en todas las respuestas: CSP, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy` y `Permissions-Policy`.
-- [ ] Cookie del panel `httpOnly`, `secure` y `sameSite` (CA-08-02).
+- [x] Rate limit en login y en checkout (CA-04-11, CA-08-05).
+- [x] Ningún dato de tarjeta (CA-04-12).
+- [x] Secretos solo en variables de entorno, todas documentadas en `.env.example` sin valores reales. `.env` está en `.gitignore` y nunca se commiteó.
+- [x] Cabeceras de seguridad en todas las respuestas: CSP, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy` y `Permissions-Policy`.
+- [x] Cookie del panel `httpOnly`, `secure` y `sameSite` (CA-08-02).
 - [ ] Llamadas a Correo solo desde el servidor (CA-12-06).
-- [ ] Páginas públicas sin datos personales: seguimiento (CA-07-03).
-- [ ] Contenido cargado desde el panel (descripciones, páginas) sin HTML crudo ni links peligrosos.
+- [x] Páginas públicas sin datos personales: seguimiento (CA-07-03).
+- [x] Contenido cargado desde el panel (descripciones, páginas) sin HTML crudo ni links peligrosos.
 - [ ] Subida de imágenes: solo imágenes reales (por firma), hasta 5 MB, con nombre aleatorio y sin salir de la carpeta de uploads.
 
 ### Funcionalidad de punta a punta
-- [ ] Compra con envío a domicilio y transferencia → pago confirmado en el panel → despacho → seguimiento.
+- [x] Compra con envío a domicilio y transferencia → pago confirmado en el panel → despacho → seguimiento.
 - [ ] Compra con retiro y transferencia → pagado → en preparación → entregado.
-- [ ] Compra con retiro y efectivo → cobro y entrega en el mismo momento.
+- [x] Compra con retiro y efectivo → cobro y entrega en el mismo momento.
 - [ ] Pedido impago vencido → cancelado por el sistema.
 - [ ] Navegadores: Chrome y Firefox de escritorio, Safari en iOS y Chrome en Android, en sus versiones actuales **(propuesta)**.
 
@@ -234,12 +234,12 @@ Los ítems marcados **(propuesta)** son objetivos de calidad que la especificaci
 
 ### Contenido
 - [ ] Textos en español rioplatense consistente, sin menciones a tarjetas, cuotas ni cuentas de cliente.
-- [ ] Precios en formato `$89.990,00` en toda la tienda y el panel.
+- [x] Precios en formato `$89.990,00` en toda la tienda y el panel.
 - [ ] Páginas de políticas completas antes del despliegue (hoy el seed las crea vacías; requisitos legales en P-21).
 - [ ] La barra de promo y los beneficios no prometen medios de pago o envíos que no existan (P-23).
 
 ### Manejo de errores
-- [ ] Producto, categoría, página, pedido o seguimiento inexistentes responden 404 con la página de la tienda.
+- [x] Producto, categoría, página, pedido o seguimiento inexistentes responden 404 con la página de la tienda.
 - [ ] Un error de red al cotizar el carrito muestra un mensaje y no rompe la página.
 - [ ] Los errores inesperados del servidor muestran un mensaje genérico, sin trazas ni datos internos.
 - [ ] Superar un rate limit (checkout, seguimiento, newsletter, login) muestra un mensaje claro.
@@ -249,17 +249,19 @@ Los ítems marcados **(propuesta)** son objetivos de calidad que la especificaci
 - [ ] Cada página pública tiene título y descripción propios; listados y fichas tienen URL canónica.
 - [ ] La ficha incluye datos estructurados de producto (JSON-LD) con precio en ARS y disponibilidad.
 - [ ] `sitemap.xml` lista home, listados, categorías activas, productos activos y páginas publicadas.
-- [ ] `robots.txt` excluye `/admin`, `/carrito`, `/checkout`, `/pedido/`, `/seguimiento/` y `/buscar`. Esas páginas, además, son `noindex`.
+- [x] `robots.txt` excluye `/admin`, `/carrito`, `/checkout`, `/pedido/`, `/seguimiento/` y `/buscar`. Esas páginas, además, son `noindex`.
 
 ### Datos y operación
-- [ ] Las migraciones se aplican desde cero sobre una base vacía.
+- [x] Las migraciones se aplican desde cero sobre una base vacía.
 - [ ] El seed no pisa la configuración ni las páginas ya cargadas.
 - [ ] La cancelación automática de impagos corre aunque nadie abra el panel.
 - [ ] Backups de la base y de las imágenes definidos antes del despliegue (P-24).
 
 ## 3. Casos para el tester
 
-Inventario de la suite al 2026-12-05 en el repo del cliente: 120 tests unitarios y 18 de integración. No hay tests end-to-end en el repo; los recorridos en navegador hechos hasta ahora fueron manuales.
+Inventario de la suite al 2026-12-05 en el repo del cliente: 120 tests unitarios y 18 de integración, sin tests end-to-end.
+
+Al 2026-12-06 el tester agregó 76 pruebas end-to-end (Playwright) que cubren E2E-01 a E2E-12, A11Y-01, RESP-01 y SEC-01. Resultados, fallas y cobertura por criterio: `reportes/pruebas.md`. Siguen pendientes C-01 a C-05 (bloqueados por P-18).
 
 ### Cobertura existente (a confirmar en el reporte del tester)
 
@@ -302,7 +304,7 @@ Inventario de la suite al 2026-12-05 en el repo del cliente: 120 tests unitarios
 
 | # | Dónde | Hallazgo | Estado |
 |---|-------|----------|--------|
-| 1 | F-15 #6 / P-31, tienda | La ficha mostraba el precio pagando con transferencia y el carrito, los porcentajes de descuento por medio de pago. | Corregido en el PR #6 del repo del cliente; falta la verificación del tester (E2E-06). |
+| 1 | F-15 #6 / P-31, tienda | La ficha mostraba el precio pagando con transferencia y el carrito, los porcentajes de descuento por medio de pago. | Corregido en el PR #6 del repo del cliente y verificado por el tester (E2E-06, `reportes/pruebas.md`). |
 | 2 | F-08 #2, panel | La especificación pide expiración de sesión configurable; hoy es una constante de 12 h en el código (también anotado en `estado.md`). | Abierta: decidir si se configura por variable de entorno (documentada en `.env.example`) o si se ajusta la especificación (QA-5). |
 | 3 | F-04 #1, F-07 #3, F-12 | Envío a sucursal oculto en el checkout, tracking sin consulta a Correo y alta, etiqueta y cancelación en Correo sin implementar. | Bloqueada por T-06 y P-18. |
 | 4 | ADR-002 | La decisión dice que el navegador usa las funciones de precios para la vista previa. La tienda, en cambio, cotiza en el servidor en cada cambio del carrito y del checkout. No es una falla, pero la decisión no describe lo construido. | Abierta: actualizar el texto de ADR-002 (team leader). |
@@ -323,31 +325,49 @@ Inventario de la suite al 2026-12-05 en el repo del cliente: 120 tests unitarios
 
 ## 6. Dictamen por funcionalidad
 
-Sin reporte del tester (`reportes/pruebas.md`) todavía, así que no se emiten dictámenes de cumplimiento.
+**Base:** `reportes/pruebas.md` v0.1, con el repo del cliente en `main` @ `c86e9d1`:
+- 120 tests unitarios, 18 de integración y 76 end-to-end, todos pasan.
+- Las 8 fallas del reporte se corrigieron (PR #7) y se verificaron por regresión.
+- CA-03-01 y CA-13-02 se revisaron en el código: no hay tabla de carrito; `.env.example` solo tiene valores de ejemplo; los datos bancarios viven en `store_settings`; `.env` nunca se commiteó.
 
 | Funcionalidad | Dictamen | Nota |
 |---------------|----------|------|
-| F-01 Catálogo | Sin dictamen | — |
-| F-02 Ficha | Sin dictamen | Inconsistencia 1 corregida, pendiente de verificación |
-| F-03 Carrito | Sin dictamen | Inconsistencia 1 corregida, pendiente de verificación |
-| F-04 Checkout | Sin dictamen | CA-04-03 bloqueado por T-06 / P-18 |
-| F-05 Transferencia | Sin dictamen | Ver QA-3 |
-| F-06 Retiro en el local | Sin dictamen | — |
-| F-07 Seguimiento | Sin dictamen | CA-07-04 bloqueado por T-06 / P-18 |
-| F-08 Acceso al panel | Sin dictamen | No conformidad conocida en CA-08-03 (inconsistencia 2) |
-| F-09 Catálogo (panel) | Sin dictamen | — |
-| F-10 Tags y promociones | Sin dictamen | — |
-| F-11 Pedidos | Sin dictamen | — |
-| F-12 Correo Argentino | **Bloqueada** | T-06 y P-18; solo CA-12-07 es verificable hoy |
-| F-13 Configuración | Sin dictamen | — |
-| F-14 Newsletter | Sin dictamen | Depende de P-13 (supuesto de ADR-008) |
-| F-15 Descuento por medio de pago | Sin dictamen | Inconsistencia 1 corregida, pendiente de verificación |
+| F-01 Catálogo | Cumple | La apertura del menú "Productos" con teclado (parte de CA-01-02) no tiene prueba: se pide en la próxima corrida, junto con el checklist de accesibilidad. |
+| F-02 Ficha | Cumple | Inconsistencia 1 verificada. |
+| F-03 Carrito | Cumple | Inconsistencia 1 verificada. |
+| F-04 Checkout | Cumple, sin CA-04-03 | CA-04-03 bloqueado por T-06 / P-18. |
+| F-05 Transferencia | Cumple | Sujeto a QA-3: si el cliente pide el número de pedido en el concepto de la transferencia, cambia CA-05-01. |
+| F-06 Retiro en el local | Cumple | — |
+| F-07 Seguimiento | Cumple, sin la parte de CA-07-04 con la API caída | Sin credenciales funciona. La consulta real a Correo y su caída dependen de T-06 / P-18. |
+| F-08 Acceso al panel | **No cumple** | CA-08-03: la expiración de la sesión es una constante de 12 h (inconsistencia 2). Se resuelve con QA-5, ajustando el código o la especificación. El resto de los criterios cumple. |
+| F-09 Catálogo (panel) | Cumple | — |
+| F-10 Tags y promociones | Cumple | — |
+| F-11 Pedidos | Cumple | La búsqueda por teléfono cumple tras la falla 3 del reporte. |
+| F-12 Correo Argentino | **Bloqueada** | T-06 y P-18. CA-12-07 cumple; de CA-12-03 cumple la parte del panel (copiar link y WhatsApp). |
+| F-13 Configuración | Cumple | — |
+| F-14 Newsletter | Cumple | Depende de P-13 (supuesto de ADR-008). |
+| F-15 Descuento por medio de pago | Cumple | Inconsistencia 7 (footer) pendiente de QA-1: si P-31 también aplica al footer, F-15 pasa a no cumplir hasta cambiarlo. |
+
+**Checklist de calidad:** marcados los ítems con evidencia completa en el reporte. El link "Saltar al contenido", las labels y `aria-invalid` se verificaron, pero falta evidencia de un solo `h1` por página y de `aria-describedby`, así que esos ítems quedan sin marcar.
+- **Accesibilidad y responsive:** cumplen lo probado (axe sin problemas serios ni críticos; sin scroll horizontal a 360, 768 y 1366 px).
+- **Sin verificar:**
+  - Navegadores distintos de Chromium.
+  - Anchos de 390, 1024 y 1920 px y zonas táctiles.
+  - Carrusel con "reducir movimiento".
+  - Menú de celular con teclado.
+  - Rendimiento.
+- Todos esos objetivos dependen de QA-4.
+
+**Para la auditoría de seguridad**, desde las observaciones 3 y 4 del reporte:
+- Límites de intentos en memoria del proceso.
+- Confianza en la primera IP de `X-Forwarded-For` detrás de Caddy.
 
 ## Registro de cambios
 
 | Versión | Fecha | Autor | Cambio | Aprobado por |
 |---------|-------|-------|--------|--------------|
 | 0.1 | 2026-12-05 | QA | Versión inicial: criterios por funcionalidad, checklist de calidad, casos para el tester, inconsistencias y preguntas | — |
+| 0.2 | 2026-12-06 | QA | Dictamen por funcionalidad con `reportes/pruebas.md` v0.1: 13 cumplen (dos con un criterio bloqueado excluido), F-08 no cumple (CA-08-03) y F-12 queda bloqueada; checklist marcado con la evidencia; inconsistencia 1 cerrada | — |
 
 ## Estado
 **BORRADOR**

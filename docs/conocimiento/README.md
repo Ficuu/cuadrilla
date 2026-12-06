@@ -26,3 +26,4 @@ Lecciones generales y reutilizables aprendidas en los proyectos. **Sin datos de 
 - [Matar `next start` puede dejar vivo el servidor viejo](2026-12-05-detener-next-start-deja-el-servidor-vivo.md) — BORRADOR
 - [Los tests de integración que vacían la base no pueden correr en paralelo](2026-12-05-tests-de-integracion-en-paralelo-sobre-una-base.md) — BORRADOR
 - [Las respuestas del cliente se pierden si no se convierten en criterios](2026-12-05-respuestas-del-cliente-como-criterios.md) — BORRADOR
+- [Las pruebas en navegador tienen que correr contra el build de producción](2026-12-06-pruebas-e2e-contra-el-build-de-produccion.md) — BORRADOR
